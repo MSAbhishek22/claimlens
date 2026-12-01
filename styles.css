@@ -94,3 +94,17 @@ footer{max-width:960px;margin:0 auto;padding:20px;border-top:1px solid var(--lin
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* Winner pass (1 Dec 2026) — walk gallery, counted results, honest limits.
+   Presentation only; follows the design constitution (ink/paper/amber). */
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 8px}
+.wp-plate{margin:0;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.wp-plate img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.wp-plate figcaption{padding:12px 14px;font-size:14px;color:var(--paper-dim)}
+.wp-plate figcaption strong{color:var(--paper)}
+.wp-path{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.wp-mono{font-family:var(--mono);font-size:.92em}
+.wp-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wp-card{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.wp-card h3{font-size:18px;margin:0 0 4px}
+.wp-card p{margin:0;color:var(--paper-dim);font-size:14.5px}
+@media (max-width:640px){.wp-grid,.wp-cards{grid-template-columns:1fr}}

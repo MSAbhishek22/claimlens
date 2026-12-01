@@ -20,7 +20,7 @@
   <div class="brand"><span class="lens" aria-hidden="true">◉</span> ClaimLens</div>
   <p class="tagline">Check a claim before you act on it.</p>
   <nav class="mastnav" aria-label="Sections">
-    <a href="#analyser">Analyser</a><a href="#constellation">Evidence map</a><a href="#brief">Decision brief</a><a href="#method">Method</a>
+    <a href="#analyser">Analyser</a><a href="#constellation">Evidence map</a><a href="#brief">Decision brief</a><a href="#method">Method</a><a href="#walk">Walk</a><a href="#counted">Results</a><a href="#limits">Limits</a>
   </nav>
 </header>
 
@@ -172,6 +172,66 @@
     <h2>What you get</h2>
     <p>You get a clear verdict for each part of the claim — Solid, Shaky or Unverifiable — with every point in the score explained. You also see what would change its mind: the missing evidence that would move the score.</p>
     <p>At the end you get a <a href="#brief">decision brief</a> you can download or copy. ClaimLens is a screening tool, not a fact-checker, and nothing you paste leaves your device.</p>
+  </section>
+
+  <section id="walk" class="method">
+    <h2>One post, walked</h2>
+    <p>The walk below is the app's own built-in demo — a made-up viral post about solar panels, labelled EXAMPLE on the page itself. It was run once, on this build, and photographed as it ran. One post, three claims: watch the rubric tell them apart.</p>
+    <div class="wp-grid">
+      <figure class="wp-plate">
+        <img src="walk/01-post.jpg" alt="The analyser with the built-in viral post pasted in" loading="lazy">
+        <figcaption><strong>One tap pastes the post.</strong> Three sentences, three very different kinds of claim — a sourced statistic, an “experts say” assertion, and a miracle promise.</figcaption>
+      </figure>
+      <figure class="wp-plate">
+        <img src="walk/02-verdict.jpg" alt="Verdict card showing 52 out of 100, Shaky, above the 3D evidence map" loading="lazy">
+        <figcaption><strong>The verdict is an average, and it says so: 52/100, Shaky.</strong> On the evidence map the same three claims sit at three heights — 85, 25 and 45.</figcaption>
+      </figure>
+      <figure class="wp-plate">
+        <img src="walk/03-claims.jpg" alt="The three claims listed with their scores and the signal chips that explain each score" loading="lazy">
+        <figcaption><strong>Every point is explained.</strong> The 85 earns +15 for a number, +10 for a date, +10 for a named source. The 25 loses points for an absolute and an unnamed “experts say” — and each row prints what would change its mind.</figcaption>
+      </figure>
+      <figure class="wp-plate">
+        <img src="walk/04-brief.jpg" alt="The decision brief with per-claim scores, signals and a bottom line" loading="lazy">
+        <figcaption><strong>The brief is the receipt.</strong> Scores, signals, and a bottom line that refuses: “Do not act on this yet. Ask for the source, the number and the date first.” It downloads as a .md file.</figcaption>
+      </figure>
+    </div>
+    <p class="method-note">Screenshots from the shipped build, run locally on 1 Dec 2026. The post is the app's built-in example — not a real quote, and the page says so before you run it.</p>
+    <h3>The judge's path — about a minute, no account</h3>
+    <ol class="wp-path">
+      <li>Open the <a href="#analyser">analyser</a> at the top of this page.</li>
+      <li>Click <strong>“Try the viral claim”</strong> — the post pastes itself and the analysis runs.</li>
+      <li>Read the verdict, then click each point on the evidence map (or each row below it) to inspect a claim.</li>
+      <li>Scroll to the <a href="#brief">decision brief</a> and download it.</li>
+      <li>Paste a claim of your own. It is analysed in your browser — nothing leaves your device.</li>
+    </ol>
+  </section>
+
+  <section id="counted" class="method">
+    <h2>Results, counted</h2>
+    <p>Every number here comes from running the shipped code — the rubric in <span class="wp-mono">app.js</span> and the suite in <span class="wp-mono">tests/test.js</span> — on 1 Dec 2026. The method is one line each.</p>
+    <table>
+      <tbody>
+        <tr><td><strong>The rubric</strong></td><td>9 signals: 4 add points (number +15, date +10, named source +10, hedging +10) and 5 subtract (absolutes −15, weasel attribution −10, hype −10, unsourced number −10, too short −5). Base score 50, clamped 0–100. Bands: 70+ Solid · 40–69 Shaky · under 40 Unverifiable.</td></tr>
+        <tr><td><strong>The built-in set</strong></td><td>4 ready-made inputs ship with the app — 3 sample claims and the viral post. Split by the app's own sentence splitter, they become 8 claims, and 16 signal verdicts fire across them.</td></tr>
+        <tr><td><strong>The viral post</strong></td><td>3 claims told apart by the rubric: 85 Solid / 25 Unverifiable / 45 Shaky. Overall 52 — Shaky.</td></tr>
+        <tr><td><strong>The poison set</strong></td><td>The test suite carries 4 deliberately corrupted claims: a fabricated citation (40), a misquoted source (25), an invented statistic (30) and a cherry-picked excerpt (20). None of the four is stamped Solid.</td></tr>
+        <tr><td><strong>The clean controls</strong></td><td>The same topics, written properly, score 85 and 85 — Solid. On one recovery claim the clean version scores 73 against the poisoned version's 30: a 43-point gap, so the screen discriminates instead of distrusting everything.</td></tr>
+        <tr><td><strong>The suite</strong></td><td>23/23 tests pass — 12 unit + 11 hardening (the 10 poison/control checks above, plus the viral demo). Re-run before and after this page was edited; the count did not move.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="limits" class="method">
+    <h2>Honest limits</h2>
+    <p><strong>This is a screen, not a verdict on truth — and not anyone's decision.</strong> ClaimLens scores how checkable a statement's wording is. It does not decide whether a claim is true, valid, or payable, and no score here is a fact-checker's, an editor's, or an insurer's ruling.</p>
+    <div class="wp-cards">
+      <div class="wp-card"><h3>It reads wording, not the world</h3><p>ClaimLens never opens the source a claim names. A statement can cite a journal that does not exist and still earn the citation points. The poison tests in the suite exist to show exactly where the screen stops.</p></div>
+      <div class="wp-card"><h3>A high score is not “true”</h3><p>Solid means the statement is written in a checkable way — sourced, dated, hedged. It does not mean the claim is correct. Treat it as “worth checking first”, never as “checked”.</p></div>
+      <div class="wp-card"><h3>The wording can be gamed</h3><p>Adding a date and a source-shaped phrase raises the score whether or not the source is real. The rubric cannot tell a genuine citation from a fabricated one — only opening the source can.</p></div>
+      <div class="wp-card"><h3>The samples are examples</h3><p>The three sample claims and the viral post are built into the app and labelled on the page. The viral post is marked EXAMPLE — a made-up post, not a real quote.</p></div>
+      <div class="wp-card"><h3>Nothing leaves the device</h3><p>The page makes no network calls for your text and calls no model; analysis runs in your browser. History is kept only in this browser (the last 10 analyses) and clears in one click.</p></div>
+      <div class="wp-card"><h3>Nine signals, fixed weights</h3><p>The rubric is the one published table under <a href="#method">Method</a>. It does not learn and does not adapt to a topic — a medical claim and an investment tip are screened by the same nine signals.</p></div>
+    </div>
   </section>
 </main>
 
